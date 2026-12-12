@@ -1,0 +1,43 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Build release archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$GITHUB_REF_NAME"
+          archive="qampanion-skill-${version}.tar.gz"
+
+          tar --exclude='.DS_Store' -czf "$archive" skills/qampanion
+          sha256sum "$archive" > "$archive.sha256"
+
+          echo "### Release archive SHA-256" >> "$GITHUB_STEP_SUMMARY"
+          echo '```text' >> "$GITHUB_STEP_SUMMARY"
+          cat "$archive.sha256" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            "qampanion-skill-$GITHUB_REF_NAME.tar.gz" \
+            "qampanion-skill-$GITHUB_REF_NAME.tar.gz.sha256" \
+            --title "Qampanion Agent Skill $GITHUB_REF_NAME" \
+            --generate-notes \
+            --verify-tag
