@@ -21,7 +21,7 @@ Use this skill to launch apps, explore screens, create projects and tests, run t
 - A **test case** is a full E2E test. It has `id`, `name`, `description`, `parameters`, `defaultValues`, and `steps`.
 - A **test plan** is a named list of test cases. It has `id`, `name`, and `testCaseIDs`. A plan runs its test cases one by one.
 - A **step** has `actions` and `excludedZones`. Its type is **default**, **linked**, **network request**, or **script**.
-- A **default step** represents one screen state. Its actions tap, swipe, type, or wait on that screen.
+- A **default step** represents one screen state. Its actions tap, tap an element, swipe, type, or wait on that screen.
 - A **linked step** calls another test case. Use it to reuse test logic without duplicate steps and actions.
 - A **network request step** sends an HTTP request and validates the response. It does not use the device screen.
 - Use a network request step to test API calls, validate response fields, or save response values to environment variables.
@@ -66,6 +66,20 @@ Use `get_runtimes` and `create_device` to create devices.
 - Use these coordinates directly in `perform_action` and `create_action`. Do not scale them.
 - Never guess or invent coordinates.
 - To tap the center of an element, use `cx = x + width / 2` and `cy = y + height / 2`.
+
+### Tap element
+
+- Action type `tapElement` taps a UI element that Qampanion finds at run time. It does not use coordinates.
+- Prefer it to `tap` when the element has an ID or a stable name.
+- Pass `element_id` and/or `element_text`. When both are set, both must match.
+- Read the values from `get_ui_hierarchy`. The `identifier` field holds the element ID.
+- The selector is Maestro-compatible. Use the Maestro `id` and `text` values as they are.
+- A value is a case-insensitive regex that matches the whole value, or an exact case-sensitive string. Use `.*Login.*` to match a part. Do not add `(?i)`, `(?s)`, or `(?m)`.
+- `element_id` checks the identifier and the part after the last `/`. `element_text` checks the name and description.
+- An invalid regex is literal text. Nested unbounded quantifiers like `(a+)+` and lookbehind are not supported.
+- In project.yaml the keys are `elementID` and `elementText`. The CLI options are `--element-id` and `--element-text`.
+- If several elements match, the smallest one wins. If none match after 3 reads, 5 seconds apart, the action fails.
+- Self-healing does not replace the actions of a step that has a `tapElement` action.
 
 ### Names and descriptions
 

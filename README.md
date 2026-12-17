@@ -46,7 +46,7 @@ This installs only the instructions for your agent. The Qampanion app is still r
 - Check the setup and list devices and runtimes
 - Create iOS simulators and Android emulators
 - Install and launch a `.app` or `.apk` on a device
-- Read the UI hierarchy of the screen and perform actions (tap, swipe, type, wait)
+- Read the UI hierarchy of the screen and perform actions (tap, tap element, swipe, type, wait)
 - Take snapshots and create test cases with steps, actions and excluded zones
 - Add network request steps and script steps
 - Create test plans
