@@ -88,7 +88,7 @@ Use `get_runtimes` and `create_device` to create devices.
 ### Long press and seconds
 
 - Action type `longPress` holds the point `x`, `y` for `seconds`.
-- `seconds` is a number. `wait`, `longPress`, and `longPressElement` accept `0.5` and `0`. The maximum is 2147483.
+- `seconds` is a number. `wait`, `longPress`, and `longPressElement` accept `0.5` and `0`.
 
 ### Names and descriptions
 
