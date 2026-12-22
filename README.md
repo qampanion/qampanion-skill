@@ -2,9 +2,9 @@
 
 # Qampanion Agent Skill
 
-The Qampanion Agent Skill lets AI coding agents such as Claude Code, Codex and Cursor create and run end-to-end tests for iOS and Android apps. The agent creates devices, explores the screen, builds test cases with snapshots, runs them and reads the results. [Qampanion](https://qampanion.com) is a Mac app, and the skill, the CLI and the MCP server ship inside it.
+The Qampanion Agent Skill lets AI coding agents such as Claude Code, Codex, Cursor and Kimi create and run end-to-end tests for iOS, Android and macOS apps. The agent prepares devices, explores the screen, builds test cases with snapshots, runs them and reads the results. [Qampanion](https://qampanion.com) is a Mac app. It includes the CLI and the MCP server, and it can install the skill.
 
-## How do I let an AI agent create and run mobile tests?
+## How do I let an AI agent create and run app tests?
 
 1. Download [Qampanion from qampanion.com](https://qampanion.com), or run `brew install --cask qampanion/tap/qampanion`.
 2. Open **Settings → CLI/MCP** and click **Install AI Skill**. Or run this in a terminal:
@@ -45,14 +45,26 @@ This installs only the instructions for your agent. The Qampanion app is still r
 
 - Check the setup and list devices and runtimes
 - Create iOS simulators and Android emulators
-- Install and launch a `.app` or `.apk` on a device
-- Read the UI hierarchy of the screen and perform actions (tap, tap element, swipe, type, wait)
+- Install and launch a `.app` or `.apk` on a simulator, an emulator or a connected device
+- Launch and test a macOS `.app` on your Mac
+- Read the UI hierarchy of the screen and perform actions (tap, long press, swipe, type, wait, check that an element is visible)
 - Take snapshots and create test cases with steps, actions and excluded zones
 - Add network request steps and script steps
 - Create test plans
 - Run a test case or a test plan and read the result
 
 Qampanion does not build your app. Build it with your IDE or `xcodebuild`, then give Qampanion the `.app` or `.apk` file.
+
+## Can the agent test macOS apps?
+
+Yes. Your Mac is the device `this-mac`, so you do not need a simulator.
+
+- Allow Screen Recording and Accessibility for the app that starts the test, such as your agent app or terminal.
+- A test uses the real mouse and keyboard. Do not touch them during a run.
+- Each run force-quits the app and launches it again. Save your work in the app first.
+- The app keeps its saved data between runs.
+- Qampanion works with one window of the app. It cannot use the menu bar.
+- You cannot test Finder, Dock or other apps from `/System/Library/CoreServices`.
 
 ## Where does the skill come from?
 
